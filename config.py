@@ -57,6 +57,9 @@ CAUDAL_MAXIMO_MEDIDOR_M3_H = {
     "riego": 100.0,
     "cruda": 25.0,
     "escorrentia": 63.0,
+    # Agua potable: 60 es el medidor verde y 370 el azul. Se leen cada lunes.
+    "agua_potable_60": 2.5,
+    "agua_potable_370": 2.5,
 }
 
 # Nivel critico del reservorio: por debajo de este porcentaje de la capacidad.

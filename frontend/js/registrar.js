@@ -1,4 +1,11 @@
-const FUENTES_CON_MEDIDOR = ["riego", "cruda", "fertirriego", "escorrentia"];
+const FUENTES_CON_MEDIDOR = [
+  "riego",
+  "cruda",
+  "fertirriego",
+  "escorrentia",
+  "agua_potable_60",
+  "agua_potable_370",
+];
 const BOCATOMAS_POR_HORAS = ["Bocatoma grande", "Bocatoma Sumergible"];
 
 const formulario = document.getElementById("formulario-registro");
