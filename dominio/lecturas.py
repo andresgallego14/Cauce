@@ -29,15 +29,16 @@ def calcular_consumo(
         raise LecturaIncongruente(
             f"La lectura {nueva.valor} es menor que la anterior "
             f"({anterior.valor} del {anterior.fecha:%d/%m/%Y}). "
-            "Un medidor no retrocede: revisa el numero."
+            "Un medidor no retrocede: revisa el número."
         )
 
     dias = max((nueva.fecha - anterior.fecha).days, 1)
     tope_m3 = caudal_maximo_m3_h * HORAS_POR_DIA * dias
     if consumo > tope_m3:
         raise LecturaIncongruente(
-            f"El consumo de {consumo:.2f} m3 supera lo que este medidor puede "
-            f"marcar en {dias} dia(s) ({tope_m3:.0f} m3). Revisa el numero."
+            f"El consumo de {consumo:.2f} m³ supera lo que este medidor puede "
+            f"marcar en {dias} día(s) ({tope_m3:.0f} m³). Revisa el número "
+            "y el punto decimal."
         )
 
     return consumo
