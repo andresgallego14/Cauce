@@ -40,6 +40,7 @@ class RegistroSalida(BaseModel):
     usuario: str
     notas: Optional[str] = None
     bocatoma: Bocatoma | None = None
+    lectura_acumulada: float | None = None
 
 
 class BloqueEntrada(BaseModel):

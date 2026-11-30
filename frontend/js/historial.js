@@ -36,7 +36,11 @@ function crearBotonAnular(registro) {
 }
 
 function crearDetalle(registro) {
-  const partes = [registro.bocatoma, registro.notas].filter(Boolean);
+  const lectura =
+    registro.lectura_acumulada === null || registro.lectura_acumulada === undefined
+      ? null
+      : `Lectura del medidor: ${registro.lectura_acumulada}`;
+  const partes = [lectura, registro.bocatoma, registro.notas].filter(Boolean);
   if (partes.length === 0) return null;
   return crearElemento("span", "detalle-registro", partes.join(" · "));
 }
