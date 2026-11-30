@@ -73,7 +73,11 @@ def consultar_lectura_anterior(
     anterior = obtener_lectura_anterior(db, fuente)
     if anterior is None:
         return None
-    return {"fecha": anterior.fecha.isoformat(), "lectura": anterior.valor}
+    return {
+        "fecha": anterior.fecha.isoformat(),
+        "lectura": anterior.valor,
+        "caudal_maximo_m3_h": config.CAUDAL_MAXIMO_MEDIDOR_M3_H[fuente.value],
+    }
 
 
 @router.post("/registros/{id_registro}/anular")

@@ -109,6 +109,17 @@ async function mostrarLluviaUtil() {
   }
 }
 
+
+const MS_POR_DIA = 24 * 60 * 60 * 1000;
+
+function diasDesdeLaLecturaAnterior() {
+  const dias = Math.round(
+    (Date.parse(campoFecha.value) - Date.parse(lecturaAnterior.fecha)) / MS_POR_DIA,
+  );
+  return Math.max(1, dias);
+}
+
+
 function mostrarConsumo() {
   const fuente = campoFuente.value;
   cajaConsumo.hidden = !tieneMedidor(fuente) && fuente !== "lluvia";
@@ -129,10 +140,18 @@ function mostrarConsumo() {
     return;
   }
   const consumo = Number(campoValor.value) - lecturaAnterior.lectura;
-  cajaConsumo.textContent = `${anterior} → Consumo calculado: ${formatearM3(consumo)}`;
-  cajaConsumo.classList.toggle("alerta-consumo", consumo < 0);
+  const dias = diasDesdeLaLecturaAnterior();
+  const tope = lecturaAnterior.caudal_maximo_m3_h * 24 * dias;
+  let texto = `${anterior} → Consumo calculado: ${formatearM3(consumo)}`;
+  if (consumo > tope) {
+    const cuantosDias = dias === 1 ? "1 día" : `${dias} días`;
+    texto +=
+      `. ⚠️ Es imposible para este medidor: como máximo ${formatearM3(tope)} en ${cuantosDias}.` +
+      " Revisa el número y el punto decimal.";
+  }
+  cajaConsumo.textContent = texto;
+  cajaConsumo.classList.toggle("alerta-consumo", consumo < 0 || consumo > tope);
 }
-
 async function cargarLecturaAnterior() {
   lecturaAnterior = null;
   if (tieneMedidor(campoFuente.value)) {
@@ -260,3 +279,4 @@ elegirFuenteDeLaDireccion();
 llenarUsuarios();
 campoFecha.value = fechaDeHoy();
 cambiarFuente();
+campoFecha.addEventListener("change", mostrarConsumo);

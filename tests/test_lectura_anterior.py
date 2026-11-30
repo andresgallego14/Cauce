@@ -18,7 +18,11 @@ def test_devuelve_la_ultima_lectura_registrada(cliente):
 
     respuesta = cliente.get("/lectura-anterior", params={"fuente": "riego"})
 
-    assert respuesta.json() == {"fecha": "2026-11-03", "lectura": 32240.5}
+    assert respuesta.json() == {
+        "fecha": "2026-11-03",
+        "lectura": 32240.5,
+        "caudal_maximo_m3_h": 100.0,
+    }
 
 
 def test_fuente_sin_medidor_no_tiene_lectura_anterior(cliente):
